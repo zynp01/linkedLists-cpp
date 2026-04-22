@@ -1,0 +1,145 @@
+#include <iostream>
+using namespace std;
+
+struct Node{
+    int data;
+    Node* next;
+    Node(int value){
+        data=value;
+        next=nullptr;
+    }
+};
+
+class LinkedList{
+private:
+    Node* head;
+public:
+    LinkedList(){
+        head=nullptr;
+    }
+
+    void insertTop(int value){
+        Node* newNode=new Node(value);
+        newNode->next=head;
+        head=newNode;
+    }
+
+    void displayList() const{
+        if(head==nullptr){
+            cout<<"list is empty."<<endl;
+            return;
+        }
+        Node* temp=head;
+        while(temp!=nullptr){
+            cout<<temp->data;
+            if(temp->next!=nullptr){
+                cout<<" -> ";
+            }
+            temp=temp->next;
+        }
+        cout<<endl;
+    }
+
+    void append(int value){
+        Node* newNode=new Node(value);
+        if(head==nullptr){
+            head=newNode;
+            return;
+        }
+
+        Node* temp=head;
+        while(temp->next!=nullptr){
+            temp=temp->next;
+        }
+        temp->next=newNode;
+    }
+
+    void insertAfter(int target,int value){
+        Node* temp=head;
+        while(temp!=nullptr && temp->data!=target){
+            temp=temp->next;
+        }
+
+        if(temp==nullptr){
+            cout<<target<<" not found in the list."<<endl;
+            return;
+        }
+
+        Node* newNode=new Node(value);
+        newNode->next=temp->next;
+        temp->next=newNode;
+    }
+
+    void deleteNode(int value){
+        if(head==nullptr){
+            cout<<"list is empty"<<endl;
+            return;
+        }
+
+        if(head->data==value){
+            Node* temp=head;
+            head=head->next;
+            delete temp;
+            return;
+        }
+
+        Node* current=head;
+        Node* previous=nullptr;
+        while(current!=nullptr && current->data!=value){
+            previous=current;
+            current=current->next;
+        }
+
+        if(current==nullptr){
+            cout<<value<<" not found in the list."<<endl;
+            return;
+        }
+        previous->next=current->next;
+        delete current;
+    }
+
+    void destroyList(){
+        Node* temp;
+        while(head!=nullptr){
+            temp=head;
+            head=head->next;
+            delete temp;
+        }
+    }
+};
+
+int main(){ 
+    LinkedList list;
+    cout<<"initial list:"<<endl;
+    list.displayList();
+
+    cout<<"\nexample list:"<<endl;
+    list.append(10);
+    list.append(30);
+    list.append(20);
+    list.append(40);
+    list.append(90);
+    list.append(80);
+
+    list.displayList();
+
+    cout<<"\ninsertAfter(20, 99):"<<endl;
+    list.insertAfter(20,99);
+    list.displayList();
+
+    cout<<"\ninsertTop(5):"<<endl;
+    list.insertTop(5);
+    list.displayList();
+
+    cout<<"\ndeleting 40:"<<endl;
+    list.deleteNode(40);
+    list.displayList();
+
+    cout<<"\ndeleting 10:"<<endl;
+    list.deleteNode(10);
+    list.displayList();
+
+    list.destroyList();
+
+    return 0;
+}
